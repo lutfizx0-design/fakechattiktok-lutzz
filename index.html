@@ -1,0 +1,520 @@
+<!--- Create by Lutzz, ambil aja kalo mau --->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Quote Chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+        body{
+    background:#000;
+    color:#fff;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    overflow:hidden;
+}
+        .gradient-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+        .gradient-pink{position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(255,64,129,.4) 0%,rgba(255,64,129,0) 70%);filter:blur(60px);animation:floatPink 15s ease-in-out infinite}
+        .gradient-blue{position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(33,150,243,.4) 0%,rgba(33,150,243,0) 70%);filter:blur(60px);animation:floatBlue 15s ease-in-out infinite}
+        @keyframes floatPink{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,30px) scale(1.1)}}
+        @keyframes floatBlue{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,-30px) scale(1.1)}}
+        .container-wrapper{display:flex;align-items:center;justify-content:center;width:100%;padding:20px;min-height:100vh}
+        .mobile-container{width:100%;max-width:420px;background:rgba(20,20,20,.9);border-radius:20px;padding:25px;box-shadow:0 10px 30px rgba(0,0,0,.8);border:1px solid #333;position:relative;z-index:1;backdrop-filter:blur(15px);margin:0 auto;opacity:0;transform:translateY(50px);animation:fadeInUp .8s ease forwards}
+        @keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
+        .mobile-header{margin-bottom:22px;position:relative;animation:slideIn .6s ease .2s forwards;opacity:0;transform:translateX(-20px)}
+        @keyframes slideIn{to{opacity:1;transform:translateX(0)}}
+        .studio-title{font-size:1rem;font-weight:800;color:#fff;letter-spacing:.5px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+        .tt-logo{color:#EE1D52}
+        .build-version{font-size:0.70rem;font-weight:600;color:#aaa;margin-bottom:10px}
+        .divider-line{height:1px;background:#333;width:100%;margin:8px 0 10px}
+        .ready-badge{position:absolute;top:0;right:0;background:rgba(0,200,83,.1);color:#00c853;padding:7px 13px;border-radius:20px;font-weight:700;font-size:0.78rem;letter-spacing:1px;display:flex;align-items:center;gap:7px;border:1px solid #00c853;animation:fadeIn .8s ease .4s forwards;opacity:0}
+        @keyframes fadeIn{to{opacity:1}}
+        .ready-dot{width:7px;height:7px;background:#00c853;border-radius:50%;animation:pulse 2s infinite}
+        @keyframes pulse{0%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+        .input-section{margin-bottom:18px;animation:fadeIn .8s ease .3s forwards;opacity:0}
+        .input-group{margin-bottom:13px}
+        .input-label{font-size:0.8rem;font-weight:600;margin-bottom:5px;color:#fff;display:flex;align-items:center;gap:7px}
+        .input-label i{color:#aaa;font-size:0.78rem}
+        .message-input{width:100%;padding:12px 16px;background:rgba(255,255,255,.05);border:1px solid #333;border-radius:12px;color:#fff;font-size:0.93rem;transition:all .3s}
+        .message-input:focus{outline:none;border-color:#555;background:rgba(255,255,255,.08)}
+        textarea.message-input{resize:none;height:76px;line-height:1.5}
+
+        /* Drop Zone */
+        .drop-zone{width:100%;height:86px;border:2px dashed #3a3a3a;border-radius:12px;background:rgba(255,255,255,.03);display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+        .drop-zone:hover,.drop-zone.dragover{border-color:#666;background:rgba(255,255,255,.07)}
+        .drop-zone.has-image{border-style:solid;border-color:#555;justify-content:flex-start;padding:0}
+        .drop-zone input[type=file]{display:none}
+        .dz-icon{font-size:1.6rem;color:#555;flex-shrink:0}
+        .dz-info{display:flex;flex-direction:column;gap:3px}
+        .dz-title{font-size:0.82rem;color:#bbb;font-weight:600}
+        .dz-sub{font-size:0.72rem;color:#666}
+        .avatar-thumb{width:86px;height:86px;object-fit:cover;display:none;border-radius:10px;flex-shrink:0}
+        .avatar-thumb.show{display:block}
+        .dz-change{display:none;flex-direction:column;gap:3px;padding-left:16px}
+        .drop-zone.has-image .dz-icon,.drop-zone.has-image .dz-info{display:none}
+        .drop-zone.has-image .dz-change{display:flex}
+        .dz-change-title{font-size:0.82rem;color:#bbb;font-weight:600}
+        .dz-change-sub{font-size:0.72rem;color:#666}
+
+        .generate-btn{width:100%;padding:15px;background:#000;color:#fff;border:1px solid #333;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;letter-spacing:1px;animation:fadeIn .8s ease .5s forwards;opacity:0}
+        .generate-btn:hover{background:#111;transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.5)}
+        .generate-btn:active{transform:scale(.98)}
+        .mobile-footer{display:flex;flex-direction:column;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid #333;animation:fadeIn .8s ease .6s forwards;opacity:0}
+        .whatsapp-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;background:rgba(25,211,102,.1);color:#fff;text-decoration:none;border-radius:12px;font-weight:600;font-size:0.92rem;transition:all .3s;letter-spacing:1px;border:1px solid rgba(25,211,102,.3)}
+        .whatsapp-btn:hover{background:rgba(25,211,102,.2)}
+        .developer-credit{text-align:center;color:#aaa;font-size:0.82rem}
+        .dev-name{color:#fff;font-weight:600}
+
+        /* Result */
+        .result-section{display:none;margin-top:16px;text-align:center;animation:fadeIn .5s}
+        .result-section.active{display:block}
+        .image-container{max-width:100%;margin:0 auto 14px;border-radius:12px;overflow:hidden;border:1px solid #333;box-shadow:0 5px 15px rgba(0,0,0,.5)}
+        #canvasPreview{width:100%;display:block}
+        .action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .action-btn{padding:13px;border-radius:10px;font-size:0.92rem;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #333}
+        .action-btn:active{transform:scale(.95)}
+        .download-btn{background:rgba(255,64,129,.1);color:#fff}
+        .download-btn:hover{background:rgba(255,64,129,.2)}
+        .new-btn{background:rgba(33,150,243,.1);color:#fff}
+        .new-btn:hover{background:rgba(33,150,243,.2)}
+
+        .error-message{background:rgba(220,53,69,.1);border:1px solid rgba(220,53,69,.3);color:#f8d7da;padding:10px;border-radius:10px;margin-bottom:12px;display:none;align-items:center;gap:9px;font-size:0.83rem}
+        .error-message.active{display:flex}
+        .loading-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2000;opacity:0;visibility:hidden;transition:all .3s}
+        .loading-overlay.active{opacity:1;visibility:visible}
+        .spinner{width:52px;height:52px;border:4px solid transparent;border-top:4px solid #ff4081;border-right:4px solid #2196f3;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:14px}
+        @keyframes spin{100%{transform:rotate(360deg)}}
+        .loading-text{color:#fff;font-size:1rem;font-weight:600}
+        .loading-sub{color:#aaa;font-size:0.8rem;margin-top:6px}
+        .notification{position:fixed;top:22px;right:22px;background:rgba(20,20,20,.95);color:#fff;padding:13px 16px;border-radius:12px;display:flex;align-items:center;gap:10px;z-index:1000;transform:translateX(150%);transition:transform .5s;border:1px solid #333;max-width:270px;backdrop-filter:blur(15px)}
+        .notification.show{transform:translateX(0)}
+        .notification-icon{font-size:1.1rem;color:#00c853}
+        .notification-content h3{font-size:0.9rem;margin-bottom:2px}
+        .notification-content p{font-size:0.76rem;opacity:.8}
+        @media(max-width:480px){body{padding:10px}.mobile-container{padding:18px;border-radius:15px}.container-wrapper{padding:8px;min-height:100vh}.notification{top:12px;right:12px;left:12px;max-width:none}.action-buttons{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<div class="gradient-bg">
+    <div class="gradient-pink"></div>
+    <div class="gradient-blue"></div>
+</div>
+
+<div class="container-wrapper">
+    <div class="mobile-container">
+        <div class="mobile-header">
+            <div class="header-left">
+                <div class="studio-title">
+                    <i class="fab fa-tiktok tt-logo"></i>
+                    TikTok Quote Chat
+                </div>
+                <div class="build-version">GENERATOR v1.0</div>
+                <div class="divider-line"></div>
+            </div>
+            <div class="ready-badge">
+                <div class="ready-dot"></div>
+                READY
+            </div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <div class="input-label"><i class="fas fa-user"></i> USERNAME</div>
+                <input type="text" id="username" class="message-input" placeholder="Contoh: Lutzz">
+            </div>
+            <div class="input-group">
+                <div class="input-label"><i class="fas fa-comment"></i> PESAN CHAT</div>
+                <textarea id="chatText" class="message-input" placeholder="Ketik pesan disini..."></textarea>
+            </div>
+            <div class="input-group">
+                <div class="input-label"><i class="fas fa-image"></i> FOTO PROFIL</div>
+                <div class="drop-zone" id="dropZone">
+                    <input type="file" id="avatarFile" accept="image/*">
+                    <img class="avatar-thumb" id="avatarThumb" src="" alt="">
+                    <i class="fas fa-cloud-upload-alt dz-icon"></i>
+                    <div class="dz-info">
+                        <span class="dz-title">Drop foto disini</span>
+                        <span class="dz-sub">atau klik untuk pilih file</span>
+                    </div>
+                    <div class="dz-change">
+                        <span class="dz-change-title">Foto terpilih ✓</span>
+                        <span class="dz-change-sub">Klik untuk ganti foto</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorText">Terjadi kesalahan.</span>
+        </div>
+
+        <button class="generate-btn" id="generateBtn">
+            <i class="fas fa-bolt"></i>
+            GENERATE IMAGE
+        </button>
+
+        <div class="result-section" id="resultSection">
+            <div class="image-container">
+                <canvas id="canvasPreview"></canvas>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn download-btn" id="downloadBtn">
+                    <i class="fas fa-download"></i> Download
+                </button>
+                <button class="action-btn new-btn" id="newBtn">
+                    <i class="fas fa-redo"></i> Buat Baru
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-footer">
+            <a href="https://whatsapp.com/channel/0029VbD5XgjEVccHF8XVcr3q" target="_blank" class="whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> JOIN WA CHANNEL
+            </a>
+            <div class="developer-credit">DEV BY <span class="dev-name">LUTFIZX</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p class="loading-text">Generating Image...</p>
+    <p class="loading-sub" id="loadingSub">Memuat template...</p>
+</div>
+
+<div class="notification" id="notification">
+    <div class="notification-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="notification-content">
+        <h3>Generate Selesai!</h3>
+        <p>Gambar siap diunduh</p>
+    </div>
+</div>
+
+<script>
+// =============================================
+// CONFIG — sama persis dengan ttqc.js
+// =============================================
+const TEMPLATE_URL = 'https://raw.githubusercontent.com/Ditzzx-vibecoder/Assets/main/ttqc/qyzwa.png';
+
+const FONT_ASSETS = [
+  { name: 'PlusJakartaSans-Regular', url: 'https://raw.githubusercontent.com/Ditzzx-vibecoder/Assets/main/ttqc/PlusJakartaSans-Regular.ttf', family: 'Plus Jakarta Sans' },
+  { name: 'PlusJakartaSans-Medium',  url: 'https://raw.githubusercontent.com/Ditzzx-vibecoder/Assets/main/ttqc/PlusJakartaSans-Medium.ttf',  family: 'Plus Jakarta Sans' },
+  { name: 'PlusJakartaSans-Bold',    url: 'https://raw.githubusercontent.com/Ditzzx-vibecoder/Assets/main/ttqc/PlusJakartaSans-Bold.ttf',    family: 'Plus Jakarta Sans' },
+  { name: 'FontAwesome-Solid',       url: 'https://raw.githubusercontent.com/Ditzzx-vibecoder/Assets/main/ttqc/fa-solid-900.ttf',            family: 'Font Awesome 6 Free' },
+];
+
+const MENU_ICONS = [
+  { unicode: '\uf3e5', text: 'Balas',           color: '#000000' },
+  { unicode: '\uf064', text: 'Teruskan',         color: '#000000' },
+  { unicode: '\uf0c5', text: 'Salin',            color: '#000000' },
+  { unicode: '\uf1ab', text: 'Terjemahkan',      color: '#000000' },
+  { unicode: '\uf2ed', text: 'Hapus untuk saya', color: '#000000' },
+  { unicode: '\uf024', text: 'Laporkan',         color: '#ea4335' },
+];
+
+const config = {
+  topPPX: 183, topPPY: 83, topPPRadius: 42,
+  topNameX: 250, topNameY: 82, topNameSize: 34,
+  chatPPX: 75, chatPPRadius: 38,
+  textX: 175, textY: 962,
+  bubbleWidth: 520, textSize: 30,
+  bubbleBgColor: '#ffffff', textColor: '#161823',
+};
+
+// =============================================
+// CACHE
+// =============================================
+let templateImageCache = null;
+let fontsLoaded = false;
+let currentDataUrl = '';
+let avatarDataUrl = null;
+
+// =============================================
+// DOM
+// =============================================
+const generateBtn    = document.getElementById('generateBtn');
+const loadingOverlay = document.getElementById('loadingOverlay');
+const loadingSub     = document.getElementById('loadingSub');
+const resultSection  = document.getElementById('resultSection');
+const downloadBtn    = document.getElementById('downloadBtn');
+const newBtn         = document.getElementById('newBtn');
+const usernameInput  = document.getElementById('username');
+const chatTextInput  = document.getElementById('chatText');
+const errorMessage   = document.getElementById('errorMessage');
+const errorText      = document.getElementById('errorText');
+const notification   = document.getElementById('notification');
+const canvasEl       = document.getElementById('canvasPreview');
+const dropZone       = document.getElementById('dropZone');
+const avatarFile     = document.getElementById('avatarFile');
+const avatarThumb    = document.getElementById('avatarThumb');
+
+// =============================================
+// DROP ZONE
+// =============================================
+dropZone.addEventListener('click', () => avatarFile.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+    e.preventDefault(); dropZone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) loadAvatarFile(file);
+});
+avatarFile.addEventListener('change', e => { if (e.target.files[0]) loadAvatarFile(e.target.files[0]); });
+
+function loadAvatarFile(file) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+        avatarDataUrl = ev.target.result;
+        avatarThumb.src = avatarDataUrl;
+        avatarThumb.classList.add('show');
+        dropZone.classList.add('has-image');
+    };
+    reader.readAsDataURL(file);
+}
+
+// =============================================
+// HELPERS — port dari ttqc.js
+// =============================================
+function wrapText(ctx, text, maxWidth) {
+    const words = text.split(/(\s+)/);
+    const lines = [];
+    let currentLine = '';
+    for (const word of words) {
+        if (!word) continue;
+        if (word.trim() === '' && currentLine === '') continue;
+        const testLine = currentLine + word;
+        if (ctx.measureText(testLine).width > maxWidth) {
+            if (currentLine !== '') {
+                lines.push(currentLine.trimEnd());
+                currentLine = word.trimStart();
+            } else {
+                lines.push(testLine);
+                currentLine = '';
+            }
+        } else {
+            currentLine = testLine;
+        }
+    }
+    if (currentLine.trim()) lines.push(currentLine.trimEnd());
+    return lines;
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r, fill, stroke = null, shadow = false) {
+    ctx.save();
+    if (shadow) {
+        ctx.shadowColor = 'rgba(0,0,0,0.05)';
+        ctx.shadowBlur = 40;
+        ctx.shadowOffsetY = 12;
+    }
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+    ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+    ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y);
+    ctx.closePath();
+    ctx.fill();
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+    ctx.restore();
+}
+
+function drawCircleImage(ctx, img, cx, cy, r) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(img, cx-r, cy-r, r*2, r*2);
+    ctx.restore();
+}
+
+function loadImg(src) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+    });
+}
+
+async function loadFonts() {
+    if (fontsLoaded) return;
+    for (const f of FONT_ASSETS) {
+        loadingSub.textContent = `Memuat font ${f.name}...`;
+        const font = new FontFace(f.family, `url(${f.url})`);
+        const loaded = await font.load();
+        document.fonts.add(loaded);
+    }
+    fontsLoaded = true;
+}
+
+// =============================================
+// RENDER — port dari ttqc.js ke browser canvas
+// =============================================
+async function generate() {
+    const username = usernameInput.value.trim() || 'Lutzz';
+    const chatText = chatTextInput.value.trim() || 'Just friend kok cemburu 😂😂';
+
+    if (!chatText) { showError('Pesan chat tidak boleh kosong.'); return; }
+
+    loadingOverlay.classList.add('active');
+    errorMessage.classList.remove('active');
+    await new Promise(r => setTimeout(r, 30));
+
+    try {
+        // Load fonts
+        await loadFonts();
+
+        // Load template
+        if (!templateImageCache) {
+            loadingSub.textContent = 'Memuat template...';
+            templateImageCache = await loadImg(TEMPLATE_URL);
+        }
+
+        // Load avatar
+        loadingSub.textContent = 'Memuat avatar...';
+        let avatarImage;
+        if (avatarDataUrl) {
+            avatarImage = await loadImg(avatarDataUrl);
+        } else {
+            // default avatar dari repo
+            avatarImage = await loadImg('https://raw.githubusercontent.com/Ditzzx-vibecoder/Assets/6b71d84a580f385bd7ee36402df5341ead4770a0/Image/artworks-gWLRE6HyPH3DgVMG-ZFFxtg-t500x500.jpg');
+        }
+
+        loadingSub.textContent = 'Rendering...';
+
+        // Canvas 1080*2 x 2280*2 — sama persis ttqc.js
+        const canvas = document.createElement('canvas');
+        canvas.width  = 1080 * 2;
+        canvas.height = 2280 * 2;
+        const ctx = canvas.getContext('2d');
+
+        ctx.scale(2, 2);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // Draw template
+        ctx.clearRect(0, 0, 1080, 2280);
+        ctx.drawImage(templateImageCache, 0, 0, 1080, 2280);
+
+        // Top profile picture
+        drawCircleImage(ctx, avatarImage, config.topPPX, config.topPPY, config.topPPRadius);
+
+        // Username di header
+        ctx.font = `bold ${config.topNameSize}px 'Plus Jakarta Sans', sans-serif`;
+        ctx.fillStyle = '#000000';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(username, config.topNameX, config.topNameY);
+
+        // Chat text wrap
+        ctx.font = `500 ${config.textSize}px 'Plus Jakarta Sans', sans-serif`;
+        const lines = wrapText(ctx, chatText, config.bubbleWidth - 52);
+        const lineH = config.textSize * 1.45;
+
+        let maxW = 0;
+        for (const l of lines) {
+            const w = ctx.measureText(l).width;
+            if (w > maxW) maxW = w;
+        }
+
+        const padX = 30, padY = 24;
+        const bubbleW = Math.max(maxW + padX*2, 180);
+        const bubbleH = lines.length * lineH + padY*2;
+        const bubbleX = config.textX - padX;
+        const bubbleY = config.textY - padY;
+
+        // Chat avatar
+        drawCircleImage(ctx, avatarImage, config.chatPPX, bubbleY + bubbleH/2, config.chatPPRadius);
+
+        // Bubble
+        drawRoundedRect(ctx, bubbleX, bubbleY, bubbleW, bubbleH, 35, config.bubbleBgColor);
+
+        // Chat text
+        ctx.fillStyle = config.textColor;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        lines.forEach((line, i) => {
+            const lineY = config.textY + i * lineH + config.textSize / 2;
+            ctx.fillText(line, config.textX, lineY);
+        });
+
+        // Menu popup
+        const menuX = 90, menuY = bubbleY + bubbleH + 28;
+        drawRoundedRect(ctx, menuX, menuY, 565, 580, 40, '#ffffff', 'rgba(0,0,0,0.02)', true);
+
+        const itemH = 90, iconX = menuX + 60, labelX = menuX + 130;
+        MENU_ICONS.forEach((item, i) => {
+            const cy = menuY + 25 + i * itemH + itemH/2;
+            ctx.fillStyle = item.color;
+            ctx.font = `900 34px 'Font Awesome 6 Free'`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(item.unicode, iconX, cy);
+            ctx.font = `500 34px 'Plus Jakarta Sans', sans-serif`;
+            ctx.textAlign = 'left';
+            ctx.fillText(item.text, labelX, cy);
+        });
+
+        // Copy to display canvas
+        canvasEl.width  = canvas.width;
+        canvasEl.height = canvas.height;
+        canvasEl.style.width = '100%';
+        canvasEl.getContext('2d').drawImage(canvas, 0, 0);
+        currentDataUrl = canvasEl.toDataURL('image/png');
+
+        loadingOverlay.classList.remove('active');
+        resultSection.classList.add('active');
+        showNotification();
+        resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    } catch(err) {
+        loadingOverlay.classList.remove('active');
+        showError('Gagal generate: ' + err.message);
+        console.error(err);
+    }
+}
+
+function showNotification() {
+    notification.classList.add('show');
+    setTimeout(() => notification.classList.remove('show'), 4000);
+}
+function showError(msg) {
+    errorText.textContent = msg;
+    errorMessage.classList.add('active');
+    setTimeout(() => errorMessage.classList.remove('active'), 5000);
+}
+
+generateBtn.addEventListener('click', generate);
+
+downloadBtn.addEventListener('click', () => {
+    if (!currentDataUrl) { showError('Tidak ada gambar'); return; }
+    const a = document.createElement('a');
+    a.href = currentDataUrl;
+    a.download = `ttqc-${Date.now()}.png`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+});
+
+newBtn.addEventListener('click', () => {
+    resultSection.classList.remove('active');
+    window.scrollTo(0, 0);
+});
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && document.activeElement !== chatTextInput
+        && !loadingOverlay.classList.contains('active')) generateBtn.click();
+});
+
+window.addEventListener('load', () => window.scrollTo(0, 0));
+</script>
+</body>
+</html>
